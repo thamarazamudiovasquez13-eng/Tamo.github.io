@@ -1,0 +1,375 @@
+html>
+  <head>
+    <style>
+body {
+  background-color: #ffffff; /* Negro */
+}
+ 
+ 
+      .corazones {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        background-color: #ffffff;
+        overflow: hidden;
+      }
+      
+      .corazon {
+        position: absolute;
+        width: 50px;
+        height: 50px;
+        background-color: #FF5D9F;
+        transform: rotate(45deg);
+        animation: subir 3s infinite;
+        box-shadow: 0 0 10px rgba(255, 93, 159, 0.5);
+        border: 1px solid rgba(255, 93, 159, 0.5);
+      }
+      
+      .corazon::before, .corazon::after {
+        content: "";
+        position: absolute;
+        width: 50px;
+        height: 50px;
+        background-color: #FF5D9F;
+        border-radius: 50%;
+        box-shadow: 0 0 10px rgba(255, 93, 159, 0.5);
+      }
+      
+      .corazon::before {
+        top: -25px;
+        left: 0;
+      }
+      
+      .corazon::after {
+        top: 0;
+        left: 25px;
+      }
+      
+      .corazon-grande {
+        position: absolute;
+        width: 80px;
+        height: 80px;
+        background-color: #FFCFD8;
+        transform: rotate(45deg);
+        animation: subir 4s infinite;
+        box-shadow: 0 0 15px rgba(255, 207, 216, 0.5);
+        border: 1px solid rgba(255, 207, 216, 0.5);
+      }
+      
+      .corazon-grande::before, .corazon-grande::after {
+        content: "";
+        position: absolute;
+        width: 80px;
+        height: 80px;
+        background-color: #FFCFD8;
+        border-radius: 50%;
+        box-shadow: 0 0 15px rgba(255, 207, 216, 0.5);
+      }
+      
+      .corazon-grande::before {
+        top: -40px;
+        left: 0;
+      }
+      
+      .corazon-grande::after {
+        top: 0;
+        left: 40px;
+      }
+      
+      .corazon-pequeño {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background-color: #FD1353;
+        transform: rotate(45deg);
+        animation: subir 5s infinite;
+        box-shadow: 0 0 5px rgba(253, 19, 83, 0.5);
+        border: 1px solid rgba(253, 19, 83, 0.5);
+      }
+      
+      .corazon-pequeño::before, .corazon-pequeño::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background-color: #FD1353;
+        border-radius: 50%;
+        box-shadow: 0 0 5px rgba(253, 19, 83, 0.5);
+      }
+      
+      .corazon-pequeño::before {
+        top: -10px;
+        left: 0;
+      }
+      
+      .corazon-pequeño::after {
+        top: 0;
+        left: 10px;
+      }
+      
+      .chispa {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background-color: #FF69B4;
+        border-radius: 50%;
+        animation: subir 5s infinite;
+        box-shadow: 0 0 5px rgba(255, 105, 180, 0.5);
+      }
+ 
+      
+      @keyframes subir {
+        0% {
+          transform: translateY(100vh);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-100vh);
+          opacity: 0;
+        }
+      }
+      
+      
+      .sorpresa {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 48px;
+        font-weight: bold;
+        color: #FF69B4;
+        display: none;
+      }
+      
+      
+    </style>
+  </head>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>amor amor amor amor</title>
+  <style>
+    #boton-muack {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 200px;
+      height: 150px;
+      background-color: #F5efeb;
+      border: 1px solid #C8eC;
+      border-radius: 0;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 1;
+    }
+    #boton-muack::before {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 75px 100px 0 100px;
+      border-color: #f3e9dc transparent transparent transparent;
+      top: 0;
+      left: 0;
+    }
+    #boton-muack.sacudir {
+      animation: sacudir 0.3s ease;
+    }
+    @keyframes sacudir {
+      0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+      20% {
+        transform: translate(-50%, -50%) rotate(10deg);
+      }
+      40% {
+        transform: translate(-50%, -50%) rotate(-10deg);
+      }
+      60% {
+        transform: translate(-50%, -50%) rotate(10deg);
+      }
+      80% {
+        transform: translate(-50%, -50%) rotate(-10deg);
+      }
+      100% {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+    }
+    #boton-muack.abierto {
+      animation: abrir 4s ease;
+      animation-fill-mode: forwards;
+    }
+    @keyframes abrir {
+      0% {
+        transform: translate(-50%, -50%) translateY(0) rotate(0deg);
+      }
+      20% {
+        transform: translate(-50%, -50%) translateY(50px) rotate(10deg);
+      }
+      40% {
+        transform: translate(-50%, -50%) translateY(100px) rotate(-10deg);
+      }
+      60% {
+        transform: translate(-50%, -50%) translateY(150px) rotate(10deg);
+      }
+      80% {
+        transform: translate(-50%, -50%) translateY(200px) rotate(-10deg);
+      }
+      100% {
+        transform: translate(-50%, -50%) translateY(100vh) rotate(0deg);
+      }
+    }
+    .corazones {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .sorpresa {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 36px;
+      font-weight: bold;
+      color: #F57799;
+      display: none;
+    }
+    .sorpresa.animar {
+      animation: salir 1s ease;
+      animation-fill-mode: forwards;
+    }
+    @keyframes salir {
+      0% {
+        transform: translate(-50%, -50%) scale(0);
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+    #papelitos {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .papelito {
+      position: absolute;
+      width: 100px;
+      height: 50px;
+      background-color: #ffffff;
+      border: 1px solid #dddddd;
+      border-radius: 10px;
+      font-family: 'Pixel Arial', Arial, sans-serif;
+      font-size: 16px;
+      text-align: center;
+      padding: 10px;
+      color: #FF69B4; /* Color rosa pastel */
+      font-weight: bold;
+      text-shadow: 1px 1px 0px #FFC5C5; /* Sombra de texto */
+      animation: aparecer 2s ease; /* Animación de aparecer */
+    }
+    @keyframes aparecer {
+      0% {
+        opacity: 0;
+        transform: scale(0);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <button id="boton-muack"></button>
+  <div class="corazones" id="corazones"></div>
+  <div class="sorpresa" id="sorpresa">¡te quiero mucho!</div>
+  <div id="papelitos"></div>
+  <script>
+    const boton = document.getElementById("boton-muack");
+    const corazones = document.getElementById("corazones");
+    const sorpresa = document.getElementById("sorpresa");
+    const papelitos = document.getElementById("papelitos");
+    let contador = 0;
+    const mensajes = [
+      "¡Te quiero!",
+      "Eres la mejor persona del mundo",
+      "Gracias por ser tú",
+      "Eres mi todo",
+      "Te amo más que ayer, pero menos que mañana",
+      "eres mi mejor amigo",
+      "!feliz feliz!",
+      "pollo",
+    ];
+    boton.addEventListener("click", function() {
+      contador++;
+      if (contador < 10) {
+        boton.classList.add("sacudir");
+        setTimeout(function() {
+          boton.classList.remove("sacudir");
+        }, 500);
+        for (let i = 0; i < 50; i++) {
+          const corazon = document.createElement("div");
+          const tamaño = Math.random() * 3;
+          if (tamaño < 1) {
+            corazon.className = "corazon";
+          } else if (tamaño < 2) {
+            corazon.className = "corazon-grande";
+          } else {
+            corazon.className = "corazon-pequeño";
+          }
+          corazon.style.top = Math.random() * 100 + "vh";
+          corazon.style.left = Math.random() * 100 + "vw";
+          corazones.appendChild(corazon);
+        }
+        for (let i = 0; i < 3; i++) {
+          const papelito = document.createElement("div");
+          papelito.className = "papelito";
+          papelito.textContent = mensajes[Math.floor(Math.random() * mensajes.length)];
+          papelito.style.top = Math.random() * 100 + "vh";
+          papelito.style.left = Math.random() * 100 + "vw";
+          papelitos.appendChild(papelito);
+        }
+      } else {
+        boton.classList.add("abierto");
+        sorpresa.classList.add("animar");
+        sorpresa.style.display = "block";
+        setTimeout(function() {
+          boton.style.display = "none";
+        }, 2000);
+      }
+    });
+boton.addEventListener("click", function() {
+  contador++;
+  if (contador < 10) {
+    // ...
+  } else {
+    boton.classList.add("abierto");
+    sorpresa.classList.add("animar");
+    sorpresa.style.display = "block";
+    const papelitos = document.querySelectorAll(".papelito");
+    let indice = 0;
+    const intervalo = setInterval(function() {
+      if (indice < papelitos.length) {
+        papelitos[indice].style.opacity = 0;
+        indice++;
+      } else {
+        clearInterval(intervalo);
+      }
+    }, 300); // Intervalo de 1 segundo entre cada papelito
+    setTimeout(function() {
+      boton.style.display = "none";
+    }, 2000);
+  }
+});
+  </script>
+</body>
+</html>
